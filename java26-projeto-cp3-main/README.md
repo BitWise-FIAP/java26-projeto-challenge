@@ -1,13 +1,11 @@
-# Pedro Gaspar Fernandes Ferrari - RM: 554887
-# Enrico Ricarte Rodrigues - RM: 558571
+# Pedro Gaspar Fernandes Ferrari - RM: 554887 
+# Enrico Ricarte Rodrigues - RM: 558571 
 # Victor Freire - RM: 556191
 
+# 🚘 Ford System API
 
-
-# 🚗 AutoEscola 3ESPF API
-
-API REST desenvolvida com Java e Spring Boot para gerenciamento de instrutores e alunos de uma autoescola.  
-O sistema realiza operações de cadastro, listagem e atualização de dados utilizando integração com banco MySQL.
+Sistema de gerenciamento de funcionários e clientes da Ford desenvolvido com Java e Spring Boot.  
+A aplicação permite realizar operações de cadastro, listagem, atualização e remoção de dados através de uma API REST integrada ao MySQL.
 
 ---
 
@@ -17,6 +15,7 @@ O sistema realiza operações de cadastro, listagem e atualização de dados uti
 - Spring Boot
 - Spring Web
 - Spring Data JPA
+- Hibernate
 - MySQL
 - Flyway
 - Maven
@@ -26,23 +25,37 @@ O sistema realiza operações de cadastro, listagem e atualização de dados uti
 
 # ⚙️ Funcionalidades
 
-## 👨‍🏫 Instrutores
-- Cadastro de instrutores
-- Listagem de instrutores
-- Atualização de instrutores
-- Especialidades por categoria
+## 👨‍💼 Funcionários
+- Cadastro de funcionários
+- Listagem de funcionários
+- Atualização de funcionários
+- Remoção de funcionários
 - Controle de status ativo/inativo
+- Associação de cargo
 
-## 👨‍🎓 Alunos
-- Cadastro de alunos
-- Listagem de alunos
-- Atualização de alunos
-- Persistência no banco de dados
+## 👨‍🔧 Clientes
+- Cadastro de clientes
+- Listagem de clientes
+- Atualização de clientes
+- Remoção de clientes
+- Associação de modelos de veículos Ford
 
 ## 📍 Endereço
-- Cadastro de endereço completo
-- Associação de endereço aos instrutores/alunos
+- Cadastro completo de endereço
+- Associação de endereço aos funcionários e clientes
 - Validação de UF e CEP
+
+---
+
+# 🧱 Arquitetura do Projeto
+
+```txt
+Postman
+   ↓
+Spring Boot API
+   ↓
+MySQL Database
+```
 
 ---
 
@@ -52,25 +65,23 @@ O sistema realiza operações de cadastro, listagem e atualização de dados uti
 src
 └── main
     ├── java
-    │   └── br.com.fiap3espf.autoescola3espf
+    │   └── br.com.fiap3espf.fordsystem
     │       ├── controller
-    │       │   ├── HealthCheckController.java
-    │       │   ├── InstrutorController.java
-    │       │   └── AlunoController.java
+    │       │   ├── ClienteController.java
+    │       │   ├── FuncionarioController.java
+    │       │   └── HealthCheckController.java
     │       │
     │       ├── domain
     │       │   ├── cliente
-    │       │   ├── endereco
-    │       │   └── funcionario
+    │       │   ├── funcionario
+    │       │   └── endereco
     │       │
     │       ├── infra
     │       │
-    │       └── AutoEscola3EspfApplication.java
+    │       └── FordSystemApplication.java
     │
     └── resources
         ├── application.properties
-        ├── static
-        ├── templates
         └── db.migration
 ```
 
@@ -78,18 +89,52 @@ src
 
 # 🛠️ Configuração do Banco de Dados
 
-O projeto utiliza MySQL para persistência dos dados.
-
 ## application.properties
 
 ```properties
-spring.application.name=AutoEscola3ESPF
+spring.application.name=FordSystem
 
 server.port=8085
 
-spring.datasource.url=jdbc:mysql://localhost:3306/autoescola3espf
+spring.datasource.url=jdbc:mysql://localhost:3306/fordsystem
 spring.datasource.username=root
 spring.datasource.password=fiap
+
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+```
+
+---
+
+# 💾 Banco de Dados
+
+## Criar database
+
+```sql
+CREATE DATABASE fordsystem;
+```
+
+---
+
+# 🔄 Flyway Migration
+
+O projeto utiliza Flyway para versionamento e controle das alterações no banco de dados.
+
+## Localização
+
+```bash
+src/main/resources/db.migration
+```
+
+---
+
+# 📁 Exemplo de Migrations
+
+```bash
+V1__create-table-funcionarios.sql
+V2__create-table-clientes.sql
+V3__alter-table-funcionarios-add-column-ativo.sql
+V4__alter-table-clientes-add-column-modelo-carro.sql
 ```
 
 ---
@@ -98,19 +143,19 @@ spring.datasource.password=fiap
 
 ## 1️⃣ Iniciar o MySQL Server
 
-Certifique-se de que o serviço MySQL esteja rodando.
+Certifique-se de que o serviço MySQL esteja ativo.
 
 ---
 
 ## 2️⃣ Criar o banco de dados
 
 ```sql
-CREATE DATABASE autoescola3espf;
+CREATE DATABASE fordsystem;
 ```
 
 ---
 
-## 3️⃣ Executar o projeto
+## 3️⃣ Executar a aplicação
 
 Via Maven:
 
@@ -122,119 +167,153 @@ Ou execute diretamente pela IDE.
 
 ---
 
-# 🔄 Flyway Migration
-
-O projeto utiliza Flyway para controle de versões do banco de dados.
-
-## Localização das migrations
-
-```bash
-src/main/resources/db.migration
-```
-
-## Exemplos de migrations
-
-```bash
-V1__create-table-funcionarios.sql
-V2__alter-table-instrutores-add-column-telefone.sql
-V3__alter-table-instrutores-add-column-ativo.sql
-V2__create-table-clientes.sql
-```
-
----
-
 # 📡 Endpoints da API
 
-## 👨‍🏫 Instrutores
+# 👨‍💼 Funcionários
 
-### ➕ Cadastrar Instrutor
-
-```http
-POST /instrutores
-```
-
-### 📋 Listar Instrutores
+## ➕ Cadastrar Funcionário
 
 ```http
-GET /instrutores
-```
-
-### 🔍 Buscar Instrutor por ID
-
-```http
-GET /instrutores/{id}
-```
-
-### ✏️ Atualizar Instrutor
-
-```http
-PUT /instrutores
+POST /funcionarios
 ```
 
 ---
 
-## 👨‍🎓 Alunos
-
-### ➕ Cadastrar Aluno
+## 📋 Listar Funcionários
 
 ```http
-POST /alunos
-```
-
-### 📋 Listar Alunos
-
-```http
-GET /alunos
-```
-
-### ✏️ Atualizar Aluno
-
-```http
-PUT /alunos
+GET /funcionarios
 ```
 
 ---
 
-# 📌 Exemplo JSON - Cadastro de Instrutor
+## ✏️ Atualizar Funcionário
+
+```http
+PUT /funcionarios
+```
+
+---
+
+## ❌ Remover Funcionário
+
+```http
+DELETE /funcionarios/{id}
+```
+
+---
+
+# 👨‍🔧 Clientes
+
+## ➕ Cadastrar Cliente
+
+```http
+POST /clientes
+```
+
+---
+
+## 📋 Listar Clientes
+
+```http
+GET /clientes
+```
+
+---
+
+## ✏️ Atualizar Cliente
+
+```http
+PUT /clientes
+```
+
+---
+
+## ❌ Remover Cliente
+
+```http
+DELETE /clientes/{id}
+```
+
+---
+
+# 📌 Exemplo JSON - Funcionário
 
 ```json
 {
   "nome": "Carlos Henrique",
-  "email": "carlos@email.com",
-  "telefone": "11999999999",
+  "email": "carlos.henrique@ford.com",
+  "telefone": "11988887777",
   "cnh": "123456789",
-  "especialidade": "CARROS",
+  "cargo": "ENGENHEIRO",
   "endereco": {
-    "logradouro": "Av Paulista",
+    "logradouro": "Avenida Ford",
     "numero": "1000",
-    "complemento": "Sala 10",
-    "bairro": "Centro",
+    "complemento": "Bloco A",
+    "bairro": "Industrial",
     "cidade": "São Paulo",
     "uf": "SP",
-    "cep": "01310-100"
+    "cep": "01010-100"
   }
 }
 ```
 
 ---
 
-# 📌 Exemplo JSON - Atualização de Instrutor
+# 📌 Exemplo JSON - Cliente
 
 ```json
 {
-  "id": 1,
-  "nome": "Carlos Henrique Atualizado",
-  "telefone": "11988888888"
+  "nome": "Pedro Ferrari",
+  "email": "pedro.ferrari@email.com",
+  "telefone": "11977776666",
+  "cnh": "987654321",
+  "modeloCarro": "MUSTANG",
+  "endereco": {
+    "logradouro": "Rua das Flores",
+    "numero": "250",
+    "complemento": "Apartamento 12",
+    "bairro": "Centro",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04567-120"
+  }
 }
+```
+
+---
+
+# 🚗 Modelos de Carro
+
+## Enum utilizado no sistema
+
+```java
+RAPTOR,
+BRONCO,
+MUSTANG,
+RANGER
+```
+
+---
+
+# 👨‍💼 Cargos
+
+## Enum utilizado no sistema
+
+```java
+ENGENHEIRO,
+MECANICO,
+GERENTE,
+VENDEDOR
 ```
 
 ---
 
 # 🧪 Testes da API
 
-Os testes da API podem ser realizados utilizando o Postman.
+Os testes da API foram realizados utilizando o Postman.
 
-## Exemplo de URL Base
+## URL Base
 
 ```http
 http://localhost:8085
@@ -242,42 +321,54 @@ http://localhost:8085
 
 ---
 
-# 💾 Banco de Dados
+# 📋 Exemplos de Requisições
 
-## Visualizar tabelas
+## Buscar Funcionários
 
-```sql
-USE autoescola3espf;
-
-SHOW TABLES;
+```http
+GET http://localhost:8085/funcionarios
 ```
 
 ---
 
-## Visualizar dados dos instrutores
+## Buscar Clientes
 
-```sql
-SELECT * FROM instrutores;
+```http
+GET http://localhost:8085/clientes
 ```
 
 ---
 
-## Visualizar dados dos alunos
+## Remover Cliente
 
-```sql
-SELECT * FROM alunos;
+```http
+DELETE http://localhost:8085/clientes/1
 ```
 
 ---
 
-# 🧱 Conceitos Utilizados
+# 🧠 Conceitos Utilizados
 
 - REST API
-- Controllers
+- CRUD
+- Spring Boot
 - DTOs / Records
-- Validação com Jakarta Validation
 - JPA / Hibernate
 - Flyway Migration
-- Persistência com MySQL
+- MySQL
+- Validações com Jakarta Validation
 - Arquitetura em camadas
+- Integração com banco de dados
+- Versionamento de banco
 
+---
+
+# ✅ Status do Projeto
+
+✔️ Projeto finalizado  
+✔️ API funcional  
+✔️ Integração com MySQL  
+✔️ CRUD completo  
+✔️ Testes realizados via Postman
+
+---
