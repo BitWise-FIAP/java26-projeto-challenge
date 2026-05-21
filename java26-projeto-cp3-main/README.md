@@ -7,6 +7,39 @@
 Sistema de gerenciamento de funcionários e clientes da Ford desenvolvido com Java e Spring Boot.  
 A aplicação permite realizar operações de cadastro, listagem, atualização e remoção de dados através de uma API REST integrada ao MySQL.
 
+# 🧱 Arquitetura do Projeto
+
+```txt
+                ┌─────────────────┐
+                │    Postman      │
+                │ Testes da API   │
+                └────────┬────────┘
+                         │ HTTP Requests
+                         ▼
+        ┌────────────────────────────────┐
+        │        Spring Boot API         │
+        │                                │
+        │  ┌──────────────────────────┐  │
+        │  │      Controllers         │  │
+        │  └──────────────────────────┘  │
+        │                                │
+        │  ┌──────────────────────────┐  │
+        │  │         Domain           │  │
+        │  │  Funcionários/Clientes   │  │
+        │  └──────────────────────────┘  │
+        │                                │
+        │  ┌──────────────────────────┐  │
+        │  │      Repositories        │  │
+        │  └──────────────────────────┘  │
+        └──────────────┬─────────────────┘
+                       │ JPA / Hibernate
+                       ▼
+              ┌─────────────────┐
+              │      MySQL      │
+              │     Database    │
+              └─────────────────┘
+```
+
 ---
 
 # 📚 Tecnologias Utilizadas
